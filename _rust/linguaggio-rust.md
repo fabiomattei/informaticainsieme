@@ -5,13 +5,20 @@ author: Fabio Mattei
 layout: page
 ---
 
-Il linguaggio **Rust** è stato sviluppato da **Graydon Hoare** e successivamente sostenuto da Mozilla, con la prima release stabile nel 2015. Rust nasce per risolvere un problema storico dei linguaggi come C e C++: ottenere le stesse prestazioni e lo stesso controllo sulla memoria, ma **senza** le classi di errori più pericolose (accessi a memoria non valida, race condition, puntatori penzolanti) — verificate dal compilatore **prima** che il programma venga eseguito.
+Il linguaggio **Rust** è un linguaggio di programmazione sviluppato da **Graydon Hoare** come progetto personale e successivamente sostenuto da Mozilla: l'organizzaizione che sviluppa il broser web Firefox.
+La prima release stabile viene pubblicata nel 2015. 
+Rust nasce come linguaggio di basso livello, cioè linguaggio molto vicino all'hardware, con l'obiettivo specifico di risolvere un problema storico dei linguaggi come C e C++ risolvere i problemi di gestione della memoria che da sempre hanno afflitto questi linguaggi. 
 
-Rust è un linguaggio **compilato**, a **tipizzazione statica**, senza garbage collector: la gestione della memoria è affidata a un sistema di regole chiamato **ownership** (proprietà), controllato interamente a tempo di compilazione. È oggi usato per sistemi operativi, browser (parti di Firefox), strumenti da riga di comando, sistemi embedded e servizi ad alte prestazioni.
+I problemi più diffusi che per anni hanno dato grattacapi agli sviluppatori erano: accessi alla memoria non validi, race condition, puntatori penzolanti.
+
+Il compilatore del linguaggio Rust va a verificate la correttezza della gestione della memoria prima di produrre il file eseguibile e questo, statiscamente risolve i problemi alla base di circa il 70% dei bug.
+
+Rust è un linguaggio **compilato**, a **tipizzazione statica**, senza garbage collector: la gestione della memoria è affidata a un sistema di regole chiamato **ownership** (proprietà), controllato interamente a tempo di compilazione. 
+Oggi viene utilizzato per la creazione di sistemi operativi, browser (parti di Firefox), strumenti da riga di comando, sistemi embedded e servizi ad alte prestazioni.
 
 Per esercitarci con Rust useremo il [Rust Playground](https://play.rust-lang.org/), un compilatore online che non richiede installazione. Per un uso più continuativo si può installare la toolchain ufficiale con [rustup](https://rustup.rs/).
 
-Ecco un primo esempio di codice:
+Iniziamo a sporcarci le mani guardando un primo esempio di codice
 
 {% highlight rust %}
 fn main() {
@@ -28,7 +35,9 @@ fn main() {
 }
 {% endhighlight %}
 
-A differenza di Python, in Rust le variabili sono **immutabili di default**: `let base = 10;` non può essere riassegnata. Il tipo viene quasi sempre **dedotto** automaticamente dal compilatore, ma può anche essere dichiarato esplicitamente (`let base: i32 = 10;`).
+A differenza di Python, in Rust le variabili sono **immutabili di default**: `let base = 10;` non può essere riassegnata. In effetti non è nemmeno corretto di parlare di variabili, sono più che altro valori a cui viene viene assegnato un simbolo cioè viene dato un nome. 
+
+Il tipo di dato che viene "assegnato" alla variabile viene quasi sempre **dedotto** automaticamente dal compilatore, ma può anche essere dichiarato esplicitamente (`let base: i32 = 10;`).
 
 L'assegnazione ha una sintassi simile a Python così come gli operatori matematici sono analoghi.
 
