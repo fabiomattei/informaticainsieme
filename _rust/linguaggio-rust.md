@@ -41,9 +41,27 @@ Il tipo di dato che viene "assegnato" alla variabile viene quasi sempre **dedott
 
 L'assegnazione ha una sintassi simile a Python così come gli operatori matematici sono analoghi.
 
+## Output
+
 Il comando per mandare le informazioni in output è la macro **println!**, che usa `{}` come segnaposto per i valori da inserire nella stringa.
 
-**Introduciamo l'input**
+Nel precedente script lo abbiamo visto utilizzato quattro volte.
+
+{% highlight rust %}
+println!("Il rettangolo con:");
+println!("base: {}", base);
+println!("altezza: {}", altezza);
+println!("ha come area: {}", area);
+{% endhighlight %}
+
+Cio che apparirà nella console o nel terminale sarà:
+
+Il rettangolo con:
+base: 10
+altezza: 5
+ha come area: 50
+
+## Introduciamo l'input
 
 {% highlight rust %}
 use std::io;
