@@ -45,6 +45,10 @@ L'assegnazione ha una sintassi simile a Python così come gli operatori matemati
 
 Il comando per mandare le informazioni in output è la macro **println!**, che usa `{}` come segnaposto per i valori da inserire nella stringa.
 
+println! è in effetti una macro e ha il compito di stampare testo sullo standard output (la console o il terminale) aggiungendo automaticamente un carattere di fine linea (\n) alla fine della stringa gli viene richiesto di scrivere.
+
+Il punto esclamativo (!) indica il fatto che si tratta di una **macro** e non di una normale funzione. Questo permette a println! di accettare un numero variabile di argomenti e di controllare a tempo di compilazione che i segnaposto nella stringa corrispondano ai dati passati.
+
 Nel precedente script lo abbiamo visto utilizzato quattro volte.
 
 {% highlight rust %}
@@ -60,6 +64,33 @@ Il rettangolo con:
 base: 10
 altezza: 5
 ha come area: 50
+
+
+### Come funzionano i segnaposto {}
+
+Rust utilizza le parentesi graffe {} per formattare i valori all'interno della stringa. Questo torna utile quando abbiamo bisogno di comunicare dei valori all'utente. 
+
+{% highlight rust %}
+println!("{0} ama {1}, ma {1} preferisce {0}.", "Marco", "Luca");
+{% endhighlight %}
+
+Quanto utilizziamo questo comando dobbiamo distinguere tra il primo argomento passato alla println! ed i seguenti.
+
+Il primo argomento è una format string (Stringa di formato). Il primo argomento ("{0} ama {1}, ma {1} preferisce {0}.")  funge da template statico, è una forma che andrà successivamente riempita dai valori.
+
+I placeholder posizionali (Segnaposto) sono I token {0} e {1}. Questi referenziano gli argomenti tramite il loro indice a base zero (zero-based indexing).
+
+Gli argomenti variadici: Le stringhe "Marco" (indice 0) e "Luca" (indice 1) sono gli argomenti passati alla macro dopo la format string, che verranno valutati e serializzati in testo.
+
+Il risultato finale sarà Marco ama Luca ma Luca preferisce Marco
+
+I placeholders possono essere **nominativi**: puoi assegnare un nome ai parametri direttamente nella macro.
+
+{% highlight rust %}
+println!("{lingua} è molto {aggettivo}!", lingua = "Rust", aggettivo = "veloce");
+{% endhighlight %}
+
+Utilizzando questa seconda modalità si rischia meno di sbagliare.
 
 ## Introduciamo l'input
 
@@ -96,34 +127,6 @@ fn main() {
         println!("numero positivo");
     } else {
         println!("numero negativo");
-    }
-}
-{% endhighlight %}
-
-**L'iterazione**
-
-L'iterazione in Rust può essere definita con la sintassi `for`, che scorre un **intervallo** (range) o una collezione, senza bisogno di gestire manualmente un indice.
-
-{% highlight rust %}
-fn main() {
-    println!("inizio ciclo for");
-    for i in 0..10 {
-        println!("i vale: {}", i);
-    }
-}
-{% endhighlight %}
-
-**Il ciclo while**
-
-L'iterazione in Rust può essere definita anche con la sintassi `while`. In questo caso inizializziamo un contatore **cont** a zero. La condizione, tra parentesi facoltative, viene valutata a ogni inizio iterazione; se il risultato è vero vengono eseguite le istruzioni all'interno delle parentesi graffe.
-
-{% highlight rust %}
-fn main() {
-    println!("inizio ciclo while");
-    let mut cont = 0;
-    while cont < 10 {
-        println!("cont vale: {}", cont);
-        cont += 1;
     }
 }
 {% endhighlight %}

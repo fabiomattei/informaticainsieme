@@ -24,6 +24,22 @@ Come per `if`, non si usano parentesi tonde attorno alla condizione.
 
 ## Contatore
 
+**Il ciclo while**
+
+L'iterazione in Rust può essere definita anche con la sintassi `while`. In questo caso inizializziamo un contatore **cont** a zero. La condizione, tra parentesi facoltative, viene valutata a ogni inizio iterazione; se il risultato è vero vengono eseguite le istruzioni all'interno delle parentesi graffe.
+
+{% highlight rust %}
+fn main() {
+    println!("inizio ciclo while");
+    let mut cont = 0;
+    while cont < 10 {
+        println!("cont vale: {}", cont);
+        cont += 1;
+    }
+}
+{% endhighlight %}
+
+
 #### Esercizio 1
 Copia il seguente codice nell'editor e fallo eseguire.
 

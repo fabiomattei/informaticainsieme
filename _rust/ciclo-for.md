@@ -22,6 +22,20 @@ for elemento in iteratore {
 
 ## for su un intervallo (range)
 
+**L'iterazione**
+
+L'iterazione in Rust può essere definita con la sintassi `for`, che scorre un **intervallo** (range) o una collezione, senza bisogno di gestire manualmente un indice.
+
+{% highlight rust %}
+fn main() {
+    println!("inizio ciclo for");
+    for i in 0..10 {
+        println!("i vale: {}", i);
+    }
+}
+{% endhighlight %}
+
+
 #### Esercizio 1
 Copia il seguente codice nell'editor e fallo eseguire.
 
